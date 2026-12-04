@@ -42,8 +42,8 @@ struct SceneCamera
         }
 
         f32 scroll = GetMouseWheelMove();
-        constexpr f32 zoom_speed = 1.0f;
-        rho += -scroll * zoom_speed;
+        constexpr f32 zoom_speed = 0.1f;
+        rho *= std::exp(-scroll * zoom_speed);
 
         rho = std::max(rho, 0.1f);
         polar_angle = std::clamp(polar_angle, 0.01f, 89.99f);
